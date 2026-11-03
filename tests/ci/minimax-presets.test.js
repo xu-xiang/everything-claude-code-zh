@@ -45,6 +45,10 @@ for (const [region, host] of [['global', 'api.minimax.io'], ['cn', 'api.minimaxi
     assert.deepStrictEqual(flash.modalities, { input: ['text', 'image', 'video'], output: ['text'] });
     assert.strictEqual(flash.options, undefined);
   });
+  test(`${region}: M3 baseline costs match the API`, () => {
+    const m3 = provider.models['MiniMax-M3'];
+    assert.deepStrictEqual(m3.cost, { input: 0.3, output: 1.2, cache_read: 0.06 });
+  });
 }
 
 test('existing top-level and agent defaults are retained', () => {
