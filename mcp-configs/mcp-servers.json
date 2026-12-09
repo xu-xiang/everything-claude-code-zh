@@ -36,6 +36,14 @@
       "url": "https://mcp.vercel.com",
       "description": "Vercel deployments and projects"
     },
+    "floo": {
+      "type": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
+      },
+      "description": "Floo app hosting, Postgres databases, and deployments"
+    },
     "railway": {
       "command": "npx",
       "args": ["-y", "@railway/mcp-server"],
