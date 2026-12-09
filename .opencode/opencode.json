@@ -2,6 +2,222 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-4-5",
   "small_model": "anthropic/claude-haiku-4-5",
+  "provider": {
+    "minimax-global-openai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "MiniMax Global (OpenAI-compatible)",
+      "env": [
+        "MINIMAX_API_KEY"
+      ],
+      "options": {
+        "baseURL": "https://api.minimax.io/v1",
+        "apiKey": "{env:MINIMAX_API_KEY}"
+      },
+      "models": {
+        "MiniMax-M3.1-Flash": {
+          "name": "MiniMax-M3.1-Flash",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 524288
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.015
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M3": {
+          "name": "MiniMax-M3",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 512000
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M2.7": {
+          "name": "MiniMax-M2.7",
+          "reasoning": true,
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06,
+            "cache_write": 0.375
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "minimax-cn-openai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "MiniMax China (OpenAI-compatible)",
+      "env": [
+        "MINIMAX_API_KEY"
+      ],
+      "options": {
+        "baseURL": "https://api.minimaxi.com/v1",
+        "apiKey": "{env:MINIMAX_API_KEY}"
+      },
+      "models": {
+        "MiniMax-M3.1-Flash": {
+          "name": "MiniMax-M3.1-Flash",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 524288
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.015
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M3": {
+          "name": "MiniMax-M3",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 512000
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M2.7": {
+          "name": "MiniMax-M2.7",
+          "reasoning": true,
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06,
+            "cache_write": 0.375
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
   "default_agent": "build",
   "instructions": [
     "AGENTS.md",
