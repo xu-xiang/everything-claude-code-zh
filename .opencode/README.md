@@ -184,9 +184,11 @@ models:
 | Global | `minimax-global-openai/MiniMax-M3.1-Flash` |
 | Global | `minimax-global-openai/MiniMax-M3`         |
 | Global | `minimax-global-openai/MiniMax-M2.7`       |
+| Global | `minimax-global-openai/MiniMax-M4`         |
 | China  | `minimax-cn-openai/MiniMax-M3.1-Flash`     |
 | China  | `minimax-cn-openai/MiniMax-M3`             |
 | China  | `minimax-cn-openai/MiniMax-M2.7`           |
+| China  | `minimax-cn-openai/MiniMax-M4`             |
 
 For the Anthropic-compatible protocol, merge this configuration into
 `~/.claude/settings.json`:

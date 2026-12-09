@@ -83,6 +83,30 @@
               "text"
             ]
           }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     },
@@ -161,6 +185,30 @@
           "modalities": {
             "input": [
               "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "attachment": true,
+          "reasoning": true,
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
             ],
             "output": [
               "text"

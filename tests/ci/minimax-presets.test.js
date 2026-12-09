@@ -23,7 +23,7 @@ function test(name, fn) {
 for (const [region, host] of [['global', 'api.minimax.io'], ['cn', 'api.minimaxi.com']]) {
   const provider = config.provider[`minimax-${region}-openai`];
   test(`${region}: Flash first, M3 second, legacy selector retained`, () => {
-    assert.deepStrictEqual(Object.keys(provider.models), ['MiniMax-M3.1-Flash', 'MiniMax-M3', 'MiniMax-M2.7']);
+    assert.deepStrictEqual(Object.keys(provider.models), ['MiniMax-M3.1-Flash', 'MiniMax-M3', 'MiniMax-M2.7', 'MiniMax-M4']);
     assert.strictEqual(provider.models['MiniMax-M3'].name, 'MiniMax-M3');
     assert.strictEqual(provider.models['MiniMax-M2.7'].name, 'MiniMax-M2.7');
   });
@@ -44,6 +44,14 @@ for (const [region, host] of [['global', 'api.minimax.io'], ['cn', 'api.minimaxi
     assert.deepStrictEqual(flash.cost, { input: 0.15, output: 0.6, cache_read: 0.015 });
     assert.deepStrictEqual(flash.modalities, { input: ['text', 'image', 'video'], output: ['text'] });
     assert.strictEqual(flash.options, undefined);
+  });
+  test(`${region}: M4 capabilities and costs`, () => {
+    const m4 = provider.models['MiniMax-M4'];
+    assert.strictEqual(m4.name, 'MiniMax-M4');
+    assert.strictEqual(m4.reasoning, true);
+    assert.deepStrictEqual(m4.limit, { context: 1000000, output: 262144 });
+    assert.deepStrictEqual(m4.cost, { input: 0.8, output: 3.1, cache_read: 0.05 });
+    assert.deepStrictEqual(m4.modalities.input, ['text', 'image', 'video']);
   });
   test(`${region}: M3 baseline costs match the API`, () => {
     const m3 = provider.models['MiniMax-M3'];
